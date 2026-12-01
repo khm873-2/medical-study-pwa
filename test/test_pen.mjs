@@ -3,7 +3,7 @@
 import { readFileSync } from 'fs';
 import { pathToFileURL } from 'url';
 
-const PWA = '/Users/hyunminkang/Documents/medical-study-pwa';
+const PWA = '/Users/hyunminkang/Projects/medical-study-pwa';
 let pass = 0; const fail = [];
 const ok = (n, c, d) => { if (c) pass++; else fail.push(`${n}${d ? ' — ' + d : ''}`); };
 

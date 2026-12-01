@@ -52,7 +52,7 @@ ChatGPT/Claude 앱이 열린다. 답변을 복사해 돌아와 붙여넣으면, 
 
 ```bash
 # GitHub에서 medical-study-pwa 라는 이름의 "공개" 저장소를 먼저 만든 뒤:
-cd ~/Documents/medical-study-pwa
+cd ~/Projects/medical-study-pwa
 git remote add origin git@github.com:<내아이디>/medical-study-pwa.git
 git push -u origin main
 ```
@@ -99,7 +99,7 @@ GitHub → Settings → Developer settings → Personal access tokens → **Fine
 ## 로컬에서 개발·테스트
 
 ```bash
-cd ~/Documents/medical-study-pwa
+cd ~/Projects/medical-study-pwa
 python3 -m http.server 8765
 # → http://localhost:8765
 ```

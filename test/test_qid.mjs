@@ -6,7 +6,7 @@
 // import만으로는 안 터진다 — 새 통합 하네스를 만드는 것보다 가볍다.
 import { pathToFileURL } from 'url';
 
-const PWA = '/Users/hyunminkang/Documents/medical-study-pwa';
+const PWA = '/Users/hyunminkang/Projects/medical-study-pwa';
 let pass = 0; const fail = [];
 const ok = (n, c, d) => { if (c) pass++; else fail.push(`${n}${d ? ' — ' + d : ''}`); };
 

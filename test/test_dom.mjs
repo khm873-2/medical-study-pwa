@@ -12,7 +12,7 @@
 import { readFileSync } from 'fs';
 import { needDep } from './_deps.mjs';
 
-const PWA = '/Users/hyunminkang/Documents/medical-study-pwa';
+const PWA = '/Users/hyunminkang/Projects/medical-study-pwa';
 // 건너뛰지 않는다 — 없으면 죽는다. 조용히 빠지면 "전부 통과"가 거짓말이 된다(2026-10-18).
 const { JSDOM } = needDep('jsdom');
 

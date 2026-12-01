@@ -85,7 +85,7 @@ def draw(size, maskable=False):
 
 
 if __name__ == '__main__':
-    out = '/Users/hyunminkang/Documents/medical-study-pwa/icons'
+    out = '/Users/hyunminkang/Projects/medical-study-pwa/icons'
     for size, name in ((180, 'icon-180.png'), (192, 'icon-192.png'), (512, 'icon-512.png')):
         draw(size).save(f'{out}/{name}')
     draw(512, maskable=True).save(f'{out}/icon-512-maskable.png')

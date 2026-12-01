@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, writeFileSync, rmSync } from 'fs';
 import { pathToFileURL } from 'url';
 
-const PWA = '/Users/hyunminkang/Documents/medical-study-pwa';
+const PWA = '/Users/hyunminkang/Projects/medical-study-pwa';
 const VAULT = '/Users/hyunminkang/Documents/Medical_vault';
 
 // ---------- DOM 스텁 ----------
@@ -198,7 +198,7 @@ console.log(`  파싱: 시험 ${parsed}개 · 문항 ${qTotal}개 · 이미지 $
 // ⚠️ 앞머리만 보면 안 된다. 적힌 **그 노트가 실제로 있는지**까지 봐야 한다.
 {
   const notes = new Set();
-  for (const root of ['02_Wiki', '98_예습노트_보관']) {
+  for (const root of ['02_Wiki', '98_예습노트_보관', '99_지난학기_보관', '04_국시노트', '01_임종평_전범위']) {
     let subs;
     try { subs = readdirSync(`${VAULT}/${root}`); } catch { continue; }
     for (const d of subs) {

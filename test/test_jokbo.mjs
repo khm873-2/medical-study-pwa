@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, rmSync, readdirSync, existsSync } from 'fs';
 import { pathToFileURL } from 'url';
 
-const PWA = '/Users/hyunminkang/Documents/medical-study-pwa';
+const PWA = '/Users/hyunminkang/Projects/medical-study-pwa';
 const V = '/Users/hyunminkang/Documents/Medical_vault';
 const DIR = `${V}/00_Raw_Text/기출문제_학교/응급_중환자`;
 const REL = '00_Raw_Text/기출문제_학교/응급_중환자';

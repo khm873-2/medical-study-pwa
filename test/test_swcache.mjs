@@ -41,7 +41,7 @@ console.log(`  no-cache fetch()      : ${noCache} ${noCache === 'VERSION_NEW' ? 
 const pass = first === 'VERSION_OLD' && plain === 'VERSION_OLD' && noCache === 'VERSION_NEW';
 // sw.js가 실제로 그 옵션을 쓰고 있는지도 같이 본다
 const { readFileSync } = await import('fs');
-const sw = readFileSync('/Users/hyunminkang/Documents/medical-study-pwa/sw.js', 'utf8');
+const sw = readFileSync('/Users/hyunminkang/Projects/medical-study-pwa/sw.js', 'utf8');
 const used = /fetch\(e\.request,\s*\{\s*cache:\s*'no-cache'\s*\}\)/.test(sw);
 console.log(`  sw.js가 no-cache를 쓰는가: ${used ? '✅' : '❌'}`);
 
