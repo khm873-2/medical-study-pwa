@@ -5735,9 +5735,12 @@ async function toggleTask(btn) {
       throw new Error(`"${label.slice(0, 20)}" 줄을 원본에서 못 찾았습니다 — ↻ 로 새로고침해 보세요.`);
     }
 
+    // 회독 상자(`- [ ] 1회독`, 04_국시노트 규격, 2026-12-01)는 고르는 일이 아니라 진도 표시다 —
+    // 채택 기록(AI대화로그 + `위키: 대기`)을 남기면 /lecture-integrate 대기열만 쌓인다.
+    const isRead = /^\d+\s*회독/.test(norm(label));
     lines[at] = lines[at].replace(/\[([ xX])\]/, want ? '[x]' : '[ ]');
     await putFile(doc.path, lines.join('\n'),
-      `iPad: ${want ? '채택' : '취소'} — ${label.slice(0, 40)}`);
+      `iPad: ${isRead ? (want ? '회독' : '회독 취소') : (want ? '채택' : '취소')} — ${label.slice(0, 40)}`);
 
     btn.setAttribute('aria-checked', String(want));
     btn.textContent = want ? '☑' : '☐';
@@ -5753,6 +5756,7 @@ async function toggleTask(btn) {
       }
     }
 
+    if (isRead) { toast(want ? `${norm(label)} 체크했습니다` : `${norm(label)} 체크를 풀었습니다`); return; }
     if (want) await recordPick(doc, at, lines, label);
     toast(want ? '채택했습니다 — 고른 내용까지 vault로' : '선택을 풀었습니다');
   } catch (e) {
