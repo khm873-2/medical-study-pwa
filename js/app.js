@@ -3866,7 +3866,7 @@ async function loadNotesTab(force) {
     // 빈 화면은 **어디를 보는 중이고 무엇을 하면 되는지**를 말해야 한다.
     // 다른 탭(퀴즈·족보)은 이미 그렇게 하는데 노트만 한 줄로 끝났다(2026-10-14 점검).
     body.innerHTML = '';
-    body.append(muted('노트를 찾지 못했습니다. vault의 02_Wiki/{과목}/ · 98_예습노트_보관/{과목}/ 를 읽습니다.'));
+    body.append(muted('노트를 찾지 못했습니다. vault의 04_국시노트 · 01_임종평_전범위 · 02_Wiki · 98_예습노트_보관 · 99_지난학기_보관 의 {과목}/ 를 읽습니다.'));
     const again = document.createElement('button');
     again.className = 'btn';
     again.textContent = '↻ vault에서 다시 찾기';
@@ -3903,9 +3903,13 @@ async function loadNotesTab(force) {
   // 2026-11-02: 임종평 전범위 위주로 공부 중이라 맨 위·펼침으로, 안 쓰는
   // 위키(근골격 등)·예습노트는 아래로 내리고 접어둔다(사용자 요청).
   const ROOT_META = {
-    '01_임종평_전범위': { label: '임종평 전범위', order: 0, open: true },
-    '02_Wiki': { label: '위키', order: 1, open: false },
-    '98_예습노트_보관': { label: '예습노트', order: 2, open: false },
+    // 2026-12-01: 국시노트를 맨 위·펼침으로. 옛 학교 위키는 99_지난학기_보관으로 옮겨
+    // 맨 아래·접힘(실습 돌 때만 꺼내 본다).
+    '04_국시노트': { label: '국시노트', order: 0, open: true },
+    '01_임종평_전범위': { label: '임종평 전범위', order: 1, open: true },
+    '02_Wiki': { label: '위키', order: 2, open: false },
+    '98_예습노트_보관': { label: '예습노트', order: 3, open: false },
+    '99_지난학기_보관': { label: '지난학기 보관', order: 4, open: false },
   };
   const byRoot = new Map();
   for (const g of groups) {
@@ -8036,10 +8040,12 @@ const ROOT_LABEL = {
   '98_예습노트_보관': '예습노트',
   '02_Wiki': '위키',
   '01_임종평_전범위': '임종평 전범위',
+  '04_국시노트': '국시노트',
+  '99_지난학기_보관': '지난학기 보관',
 };
 // 서랍에서 뿌리를 늘어놓는 차례 — 정리된 위키가 먼저, 날것인 예습노트가 뒤.
 // **박아둔다**. 상황 따라 바뀌면 손이 자리를 못 외운다(2026-10-20).
-const ROOT_RANK = ['02_Wiki', '01_임종평_전범위', '98_예습노트_보관'];
+const ROOT_RANK = ['02_Wiki', '01_임종평_전범위', '98_예습노트_보관', '04_국시노트', '99_지난학기_보관'];
 
 /** 다가오는 시험과 얼마나 겹치나 — 과목 순서를 정하는 데만 쓴다(정확할 필요는 없다). */
 function overlapScore(subject, lectures) {

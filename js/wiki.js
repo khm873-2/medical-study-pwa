@@ -15,7 +15,9 @@ import { linkedNoteFromMd, prettyExamName } from './parser.js';
 // `01_임종평_전범위`도 넣는다 — build_mock_exam_html.py는 이미 여기까지 뒤져서
 // wikiRefs를 검증한다. 앱만 안 보면 빌드는 통과했는데 화면에선 조용히 자동매칭으로
 // 떨어진다(= 틀린 섹션이 떠도 아무도 모른다). 두 쪽의 탐색 범위는 같아야 한다.
-const NOTE_DIRS = ['98_예습노트_보관', '02_Wiki', '01_임종평_전범위'];
+// 2026-12-01: 04_국시노트(새 1질환 1파일 노트)와 99_지난학기_보관(옛 학교 위키를 옮긴 곳)도
+// 본다 — 옛 05_퀴즈의 wikiRefs가 가리키는 노트가 이제 99 쪽에 있다.
+const NOTE_DIRS = ['98_예습노트_보관', '02_Wiki', '01_임종평_전범위', '04_국시노트', '99_지난학기_보관'];
 
 let _noteIndex = null; // {노트이름: vault경로}
 
@@ -138,7 +140,7 @@ export async function noteForJokbo(path) {
   //    경우 실제로 그랬다(2026-10-21 재지적: "강의 다 끝났는데 이게 무슨말임").
   //    그래서 **루트 단위로** 본다 — 위키에 문턱 넘는 짝이 하나라도 있으면 그걸로
   //    끝내고, 없을 때만 다음 루트로 넘어간다.
-  const ROOTS = ['02_Wiki', '98_예습노트_보관', '01_임종평_전범위'];
+  const ROOTS = ['02_Wiki', '99_지난학기_보관', '98_예습노트_보관', '01_임종평_전범위', '04_국시노트'];
   for (const root of ROOTS) {
     let best = null;
     let bestScore = 0;

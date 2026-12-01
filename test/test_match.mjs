@@ -155,7 +155,7 @@ ok('족보 오답 선지가 매칭을 끌고 가지 않는다',
     for (const q of qs) {
       for (const r of q.wikiRefs || []) {
         let found = null;
-        for (const root of ['98_예습노트_보관', '02_Wiki', '01_임종평_전범위']) {
+        for (const root of ['98_예습노트_보관', '02_Wiki', '01_임종평_전범위', '04_국시노트', '99_지난학기_보관']) {
           for (const sub of readdirSync(`${V}/${root}`)) {
             const c = `${V}/${root}/${sub}/${r.note}.md`;
             if (existsSync(c)) { found = c; break; }

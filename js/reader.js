@@ -11,7 +11,7 @@ import { splitSectionsWithPreamble, listNoteFiles } from './wiki.js';
 import { renderMarkdown, hydrateEmbeds } from './markdown.js';
 import { kvGet, kvSet } from './db.js';
 
-const NOTE_ROOTS = ['98_예습노트_보관', '02_Wiki', '01_임종평_전범위'];
+const NOTE_ROOTS = ['98_예습노트_보관', '02_Wiki', '01_임종평_전범위', '04_국시노트', '99_지난학기_보관'];
 
 /**
  * 노트 목록(과목별).

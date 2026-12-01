@@ -67,7 +67,8 @@ export async function cacheSubject(subject, onProgress = () => {}) {
 // 글이 든 폴더만 받는다. 첨부(attachments/)와 앱 전용 폴더(.medstudy)는 뺀다.
 export const INDEX_ROOTS = [
   '02_Wiki', '01_임종평_전범위', '98_예습노트_보관',
-  '03_오답중심노트', '04_요약노트', '00_Raw_Text',
+  '04_국시노트', '99_지난학기_보관',
+  '03_오답중심노트', '08_요약노트', '00_Raw_Text',
   '05_퀴즈', '06_모의고사',
 ];
 const TREE_KEY = 'vault_tree';        // {경로: sha} — 지난번에 받아둔 것
